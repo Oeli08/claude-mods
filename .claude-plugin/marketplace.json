@@ -6,6 +6,11 @@
       "name": "cache-status",
       "source": "./cache-status",
       "description": "Zeigt über dem Prompt, ob der Chat hot (Prompt-Cache lebt) oder kalt ist, mit Restzeit und ungefähren Kosten eines Kaltstarts."
+    },
+    {
+      "name": "cache-keepalive",
+      "source": "./cache-keepalive",
+      "description": "Hält den Prompt-Cache einer Session mit kleinen Pings warm. Pro Session per Knopf im Band ein- und ausschaltbar, standardmäßig aus."
     }
   ]
 }

@@ -1,0 +1,5 @@
+{
+  "name": "cache-keepalive",
+  "version": "0.1.0",
+  "description": "Hält den Prompt-Cache einer Session mit kleinen Pings warm. Pro Session per /keepalive ein- und ausschaltbar, standardmäßig aus."
+}
