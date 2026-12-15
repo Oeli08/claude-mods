@@ -1,0 +1,5 @@
+{
+  "name": "cache-status",
+  "version": "0.1.0",
+  "description": "Zeigt über dem Prompt, ob der Chat hot (Cache lebt) oder kalt ist, die Restzeit und die ungefähren Kosten eines Kaltstarts."
+}
