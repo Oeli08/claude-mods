@@ -10,16 +10,23 @@ Meine eigenen Mods für Claude (Oberflächen-Erweiterungen). Alle Mods liegen in
 
 ## Installation
 
+Funktioniert in jeder Version, in zwei Schritten aus einer Shell:
+
+```
+claude plugin marketplace add Oeli08/claude-mods
+claude plugin install cache-status@oeli-mods
+```
+
+Kürzer, in neueren Versionen (Option `--marketplace` nötig, bei älteren kommt `unknown option '--marketplace'`):
+
+```
+claude plugin install cache-status --marketplace Oeli08/claude-mods
+```
+
 Am Prompt einer Terminal-Session:
 
 ```
 /plugin install cache-status --marketplace Oeli08/claude-mods
-```
-
-Aus einer Shell:
-
-```
-claude plugin install cache-status --marketplace Oeli08/claude-mods
 ```
 
 In der Desktop-App, in der `/plugin` nicht läuft: Plus neben dem Eingabefeld, dann Plugins, Add marketplace mit `Oeli08/claude-mods`, dann Add plugin.
