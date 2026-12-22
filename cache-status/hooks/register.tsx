@@ -10,8 +10,9 @@ const WRITE_FACTOR = { '5m': 1.25, '1h': 2 } as const
 
 // Keepalive: Ping so lange vor Ablauf des Caches (ms).
 const LEAD_MS = 90_000
-// Sicherung: nach so vielen Pings schaltet sich Keepalive selbst aus.
-const MAX_PINGS = 6
+// Wählbare Höchstzahl an Pings je Pause (zwischen zwei Nachrichten).
+const PING_STEPS = [1, 3, 6, 9, 12]
+const DEFAULT_MAX_PINGS = 6
 // Ein Ping muss den Ablauf mindestens so weit nach hinten schieben (ms),
 // sonst gilt er als wirkungslos und Keepalive schaltet sich aus.
 const MIN_GAIN_MS = 60_000
@@ -23,6 +24,7 @@ let timer: { cancel: () => void } | undefined
 
 let isKeepalive = false
 let pings = 0
+let maxPings = DEFAULT_MAX_PINGS
 let isBusy = false
 let isPinging = false
 let pingTimer: { cancel: () => void } | undefined
@@ -62,6 +64,12 @@ async function schedulePing($: EngineInterface) {
   pingTimer?.cancel()
   pingTimer = undefined
   if (!isKeepalive) return
+
+  if (pings >= maxPings) {
+    // Kontingent verbraucht: an bleiben, aber bis zur nächsten Nachricht ruhen.
+    $.ui.invalidate('ui.render')
+    return
+  }
 
   const cache = (await $.session.usage()).promptCache
   const now = await $.clock.now()
@@ -113,8 +121,8 @@ async function ping($: EngineInterface) {
     if (gained < MIN_GAIN_MS) {
       return stopKeepalive($, 'Ping hat den Cache nicht verlängert')
     }
-    if (pings >= MAX_PINGS) {
-      return stopKeepalive($, `${MAX_PINGS} Pings erreicht`)
+    if (pings >= maxPings) {
+      $.ui.toast(`Keepalive: ${pings} Pings erreicht, Pause bis zur nächsten Nachricht`)
     }
   } finally {
     isPinging = false
@@ -134,9 +142,18 @@ async function toggleKeepalive($: EngineInterface) {
 
   if (isKeepalive) {
     $.ui.toast(
-      `Keepalive an: Ping ${Math.round(LEAD_MS / 1000)}s vor Ablauf, höchstens ${MAX_PINGS} Pings.`,
+      `Keepalive an: Ping ${Math.round(LEAD_MS / 1000)}s vor Ablauf, höchstens ${maxPings} Pings je Pause.`,
     )
   }
+}
+
+// Schaltet zur nächsten Stufe: 1 → 3 → 6 → 9 → 12 → 1.
+async function cycleMaxPings($: EngineInterface) {
+  maxPings = PING_STEPS[(PING_STEPS.indexOf(maxPings) + 1) % PING_STEPS.length]!
+  $.ui.invalidate('ui.render')
+
+  // Während einer Antwort plant turn.complete den Ping ohnehin neu.
+  if (isKeepalive && !isBusy) await schedulePing($)
 }
 
 export const register: Register = on => {
@@ -149,6 +166,13 @@ export const register: Register = on => {
   on('turn.step', async function* ($, e, next) {
     if (!e.agentId) model = e.model
     return yield* next(e)
+  })
+
+  // Eine neue Nachricht beginnt eine neue Pause: Zähler zurücksetzen.
+  // Bewusst nicht an turn.start, damit kein interner Lauf das Limit aushebelt.
+  on('prompt.submit', async ($, e, next) => {
+    pings = 0
+    return next(e)
   })
 
   on('turn.start', async ($, e, next) => {
@@ -187,7 +211,9 @@ export const register: Register = on => {
     const secs = Math.max(0, Math.round((nextAt - now) / 1000))
     const info = isBusy
       ? ' Antwort läuft'
-      : ` ${pings}/${MAX_PINGS} · in ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
+      : pings >= maxPings
+        ? ` ${pings}/${maxPings} · Pause`
+        : ` ${pings}/${maxPings} · in ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
 
     // Lila = an, gedimmt = aus.
     const keepalive = isKeepalive ? (
@@ -201,6 +227,15 @@ export const register: Register = on => {
       </Button>
     )
 
+    const controls = (
+      <Box gap={1}>
+        {keepalive}
+        <Button key="keepalive-count" onPress={() => cycleMaxPings($)}>
+          <Text dimColor>×{String(maxPings)}</Text>
+        </Button>
+      </Box>
+    )
+
     if (isHot) {
       const color = leftMs < 60_000 ? 'red' : leftMs < 300_000 ? 'yellow' : 'green'
 
@@ -212,7 +247,7 @@ export const register: Register = on => {
               {' '}· Cache {cache.ttl} · nächste Nachricht ca. {usd(hotCost)} (Kaltstart wäre ca. {usd(coldCost)})
             </Text>
           </Box>
-          {keepalive}
+          {controls}
         </Box>
       )
     }
@@ -225,7 +260,7 @@ export const register: Register = on => {
             {' '}· Aktivierung ca. {usd(coldCost)} für {kTokens} (hot nur ca. {usd(hotCost)}) · Schätzung
           </Text>
         </Box>
-        {keepalive}
+        {controls}
       </Box>
     )
   })
