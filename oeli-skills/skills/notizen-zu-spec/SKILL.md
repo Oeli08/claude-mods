@@ -11,7 +11,7 @@ description: >-
 
 # Notizen zu Spec-Gerüst
 
-Der User hat Ideen in ein Notizbuch geschrieben und sonst noch nichts: keine Spec, keine To-Do-Liste, keine Entscheidungen. Das Ergebnis ist **eine** Markdown-Datei, die gleichzeitig Gliederung und To-Do-Liste ist.
+Der User hat Ideen in ein Notizbuch geschrieben und sonst noch nichts: keine Spec, keine To-Do-Liste, keine Entscheidungen. Das Ergebnis ist **eine** Spec als Markdown-Datei, die gleichzeitig Gliederung und To-Do-Liste ist. Daneben legst du eine kurze `Workflow.md` mit den Schritten bis zur fertigen Version.
 
 Der User schreibt die Spec danach selbst. Liefere deshalb die Struktur, seine Punkte und kurze Hinweise, was wohin gehört, aber keine ausformulierten Abschnitte. Ein Gerüst, das schon fertig klingt, versteckt, was noch ungeklärt ist.
 
@@ -41,7 +41,7 @@ Sortiere nach Thema, nicht nach Seite. Die Reihenfolge der Kapitel folgt einer I
 Das ist ein Ausgangspunkt. Benenne Kapitel in der Sprache des Projekts, lass weg, was nicht passt, und ergänze, was fehlt. Ein Spiel braucht z. B. eher "Core Loop" und "Level" als "Inhalte" und "Tools", ein Projekt ohne Oberfläche kein Kapitel 6. Bei wenigen Notizen reichen wenige Kapitel.
 
 ### 3. Schreiben
-Nimm die Sprache der Notizen. Speichere als `Spezifikation.md` im aktuellen Projektordner, außer der User nennt einen anderen Ort oder Namen. Gibt es die Datei schon, überschreib sie nicht, sondern wähle einen anderen Namen und sag es. Ohne Dateizugriff gib das Markdown im Chat aus. Leg keine weiteren Dateien an, auch keine separate To-Do-Liste, denn zwei Listen müsste der User doppelt pflegen.
+Nimm die Sprache der Notizen. Speichere als `Spezifikation.md` im aktuellen Projektordner, außer der User nennt einen anderen Ort oder Namen. Gibt es die Datei schon, überschreib sie nicht, sondern wähle einen anderen Namen und sag es. Ohne Dateizugriff gib das Markdown im Chat aus. Leg außer der `Workflow.md` (Schritt 5) keine weiteren Dateien an, auch keine separate To-Do-Liste, denn zwei Listen müsste der User doppelt pflegen.
 
 **Kopf der Datei** (Kursives, Kästchen und Markierungen erklären):
 
@@ -100,9 +100,22 @@ Das ist das Gerüst der Spec und gleichzeitig die To-Do-Liste: Was kein Häkchen
 ### 4. Gegen die Notizen prüfen
 Geh die Notizen Seite für Seite durch und such jeden Punkt in der Datei. Prüfe besonders kleine Einträge, Skizzen und Punkte mit Fragezeichen, die gehen am leichtesten verloren. Kontrolliere auch, dass jedes **Offen** in der Liste am Ende steht und die Kapitelverweise stimmen.
 
+### 5. Workflow dazulegen
+Die Vorlage liegt neben dieser Datei: [workflow.md](workflow.md). Kopiere sie als `Workflow.md` neben die Spec und passe nur die Kopie an. Die Vorlage bleibt allgemein, ändere sie nur, wenn der User das ausdrücklich möchte. Gibt es im Projekt schon eine `Workflow.md`, lass sie unverändert und sag es. Fehlt die Vorlage, sag das ebenfalls, statt einen Workflow zu erfinden.
+
+- Setz den Projektnamen ein, verlinke die Spec und nimm die Sprache der Notizen.
+- Hake Schritt 1 und 2 ab, denn die sind jetzt erledigt.
+- Nenne bei Schritt 4 und in der Milestone-Tabelle die passenden Kapitel der Spec.
+- Trag Milestone 1 als **Vorschlag** ein: das Kleinste, das man schon benutzen oder spielen kann. Bei einem Spiel ist das meist ein Prototyp, der nur zeigt, ob es Spaß macht, bei einer App die erste Funktion, die der User wirklich benutzt. Weitere Milestones legt der User fest.
+- Steht die Technik in den Notizen schon fest, z. B. Unity, schreib das bei Schritt 5 dazu.
+- Sag beim Skizzieren, was gemeint ist, z. B. Screens oder Level-Pläne. Gibt es nichts zu sehen, streich den Punkt.
+
+Schreib keine Aufgaben aus der Spec hinein, sonst entsteht doch eine zweite To-Do-Liste.
+
 ## Antwort im Chat
 Halte sie kurz, denn die Datei ist das Ergebnis:
-- Link zur Datei und in ein bis zwei Sätzen, wie sie aufgebaut ist
+- Links zu Spec und Workflow und in ein bis zwei Sätzen, wie die Spec aufgebaut ist
+- Dein Vorschlag für Milestone 1, in einem Satz
 - Was du nicht lesen oder deuten konntest, mit Seite und deiner Vermutung
 - Die zwei oder drei offenen Fragen, von denen am meisten abhängt
 - Mit welchem Abschnitt der User am besten anfängt und warum

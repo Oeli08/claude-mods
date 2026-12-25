@@ -15,7 +15,7 @@ Alle Skills stecken im Plugin `oeli-skills` und gelten nach der Installation in 
 
 | Skill | Was er macht |
 |---|---|
-| `notizen-zu-spec` | Macht aus Fotos von Notizbuch-Seiten oder getippten Stichpunkten das Gerüst einer Spezifikation als Markdown-Datei, mit Kästchen zum Abhaken und offenen Fragen. |
+| `notizen-zu-spec` | Macht aus Fotos von Notizbuch-Seiten oder getippten Stichpunkten das Gerüst einer Spezifikation als Markdown-Datei, mit Kästchen zum Abhaken und offenen Fragen. Legt dazu eine `Workflow.md` mit den Schritten bis zur fertigen Version ins Projekt (Vorlage: `workflow.md` im Skill-Ordner). |
 | `prototyp-spec-pdf` | Macht aus einer Spielidee eine Prototyp-Spezifikation als PDF, mit Design-, Code-, Art- und Audio-Anforderungen. Braucht für das PDF den pdf-Skill. |
 
 ```
