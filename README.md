@@ -6,6 +6,7 @@ Meine eigenen Mods (Oberflächen-Erweiterungen) und Skills für Claude. Alle lie
 
 | Mod | Was er macht |
 |---|---|
+| `show-skills` | Der Befehl `/showSkills` listet die verfügbaren Skills nach Herkunft (Projekt, Eigene, Claude-Konto, Plugins, Eingebaut). Die Ausgabe geht nicht an das Modell und verbraucht keine Tokens. Installation wie unten, mit `show-skills` statt `cache-status`. |
 | `cache-status` | Zeigt über dem Eingabefeld, ob der Chat **hot** (Prompt-Cache lebt noch) oder **kalt** ist, die Restzeit als Countdown und eine Schätzung, was die nächste Nachricht kostet. Die Preise sind grobe Listenpreise und nur eine Schätzung. Rechts in der Zeile sitzt der Knopf **♻ Keepalive** (lila = an, grau = aus, Standard: aus): Er hält den Cache einer Session mit einem kleinen Ping kurz vor Ablauf warm und schaltet sich bei kaltem Cache, bei Fehlern oder wenn ein Ping den Cache nicht verlängert hat selbst aus. Der Knopf **×6** daneben stellt ein, wie viele Pings je Pause höchstens laufen (1, 3, 6, 9 oder 12, Standard 6); mit deiner nächsten Nachricht beginnt die Zählung neu. **Keepalive ist experimentell:** ob ein Ping den Cache wirklich verlängert, ist noch nicht bestätigt. Ein Ping kostet etwa das 0,1-Fache des Eingabepreises des Chats, bei Abo zählt er gegen das Limit. |
 
 ## Skills

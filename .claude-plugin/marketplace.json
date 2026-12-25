@@ -11,6 +11,11 @@
       "name": "oeli-skills",
       "source": "./oeli-skills",
       "description": "Eigene Skills für alle Projekte: notizen-zu-spec (Spec-Gerüst aus Notizen) und prototyp-spec-pdf (Prototyp-Spezifikation als PDF)."
+    },
+    {
+      "name": "show-skills",
+      "source": "./show-skills",
+      "description": "/showSkills listet die verfügbaren Skills nach Herkunft, ohne Tokens zu verbrauchen."
     }
   ]
 }
